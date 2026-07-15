@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undergraduate Courses - Nile University Clone</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+<style>
+        :root {
+            --nile-gold: #c5a059;
+            --nile-blue: #002D62;
+            --nile-dark-blue: #001A3A;
+            --text-dark: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: #fcfcfc;
+        }
+
+        /* UNIFIED HEADER (Merged Top Bar & Navbar) */
+        .navbar {
+            background-color: #ffffff !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            padding: 15px 0 !important;
+            border: none !important;
+        }
+
+        .navbar .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-left: 35px !important;  
+            padding-right: 20px !important; 
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+
+        .navbar-brand {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .nav-logo {
+            height: 58px !important;
+            width: auto !important;
+            display: block !important;
+            margin: 0 !important;
+        }
+
+        @media (min-width: 992px) {
+            .navbar-collapse {
+                display: flex !important;
+                flex-basis: auto !important;
+                flex-grow: 1 !important;
+                align-items: center !important;
+            }
+
+            .navbar-nav {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                margin-left: auto !important; 
+            }
+        }
+
+        /* Main Navigation Links */
+        .navbar-nav .nav-link {
+            color: black !important;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 15px 20px !important;
+            transition: color 0.2s ease;
+        }
+
+        .custom-dropdown:hover .nav-link,
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--nile-blue) !important;
+        }
+
+        /* =========================================
+           EXACT NILE UNIVERSITY MEGA MENU CSS
+           ========================================= */
+        @media all and (min-width: 992px) {
+            /* 1. Make the menu container the anchor point */
+            .navbar-nav {
+                position: relative; 
+            }
+            
+            /* 2. Strip the standard dropdown positioning from the individual links */
+            .custom-dropdown {
+                position: static !important; 
+            }
+
+            /* 3. The Large Mega Menu Box */
+            .custom-dropdown .dropdown-menu {
+                display: block;
+                opacity: 0;
+                visibility: hidden;
+                position: absolute;
+                top: 100%; 
+                left: 0;
+                right: 0; 
+                width: 100%;
+                margin-top: 0;
+                padding: 30px 40px; 
+                background-color: #ffffff;
+                border: none; 
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.08);
+                transform: translateY(15px); 
+                transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            /* 4. Show the large box on hover */
+            .custom-dropdown:hover .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+        }
+
+        /* Styling the columns inside the large box */
+        .mega-menu-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px;
+        }
+
+        /* Styling the writings/links inside the large box */
+        .custom-dropdown .dropdown-item {
+            font-size: 15px; 
+            font-weight: 500;
+            color: #4a4a4a;
+            padding: 10px 15px;
+            transition: all 0.2s ease;
+            border-radius: 4px;
+            white-space: normal; 
+            background-color: transparent;
+        }
+
+        /* The sliding hover effect inside the box */
+        .custom-dropdown .dropdown-item:hover {
+            background-color: #f8f9fa; 
+            color: var(--nile-blue); 
+            padding-left: 22px; 
+        }
+
+        /* Completely remove the top-bar if it's still floating around */
+        .top-bar {
+            display: none !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0, 45, 98, 0.95), rgba(0, 26, 58, 0.95)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            color: white;
+            padding: 150px 150px;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .hero-section p {
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Main Content & Search */
+        .search-container {
+            margin-top: -30px;
+            border-radius: 8px;
+        }
+
+        /* Card Customization */
+        .course-card {
+            border: none;
+            border-radius: 0px;
+            overflow: hidden;
+            height: 100%;
+            background: transparent !important; 
+            box-shadow: none !important;
+        }
+        .course-image-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .course-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .course-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background-color: var(--nile-gold);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .card-body {
+            padding: 15px 0 0 0 !important; 
+            background: transparent !important;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .course-title {
+            color: var(--nile-dark-blue);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        /* Footer styling */
+        footer {
+            background-color: var(--nile-dark-blue);
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        footer h5 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 20px;
+            
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer a:hover {
+            color: var(--nile-gold);
+        }
+        .social-icons a {
+            font-size: 1.3rem;
+            margin-right: 15px;
+        }
+        .mega-menu-content.one-column {
+            grid-template-columns: 1fr;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SINGLE UNIFIED NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container ">
+        
+        <!-- Logo (Left side) -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="n 01.svg" alt="Nile Logo" class="nav-logo">
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu Links & Button (Right side, perfectly leveled) -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                
+                
+
+
+
+
+
+
+
+
+
+
+                <!-- About MEGA MENU -->
+                <li class="nav-item dropdown custom-dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button">About</a>
+                    <div class="dropdown-menu shadow">
+                        <div class="mega-menu-content">
+                            <a class="dropdown-item" href="#">Vice Chancellor’s Welcome Message</a>
+                            <a class="dropdown-item" href="#">Organization chart</a>
+                            <a class="dropdown-item" href="#">Staff</a>
+                            <a class="dropdown-item" href="#">Latest News & Events</a>
+                            <a class="dropdown-item" href="#">Employability Report</a>
+                            <a class="dropdown-item" href="#">Honoris Impact Report 2025</a>
+                            <a class="dropdown-item" href="#">Honoris United Universities</a>
+                            <a class="dropdown-item" href="#">Alumni</a>
+                            <a class="dropdown-item" href="#">Nile Community</a>
+                            <a class="dropdown-item" href="#">TED x Nile University</a>
+                            <a class="dropdown-item" href="#">Our Partners</a>
+                            <a class="dropdown-item" href="#">Virtual Tour</a>
+                        </div>
+                    </div>
+                </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+                <!-- Study & Admission MEGA MENU -->
+                <li class="nav-item dropdown custom-dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" role="button">Study & Admission</a>
+                    <div class="dropdown-menu shadow">
+                        <div class="mega-menu-content">
+                            <a class="dropdown-item" href="#">Screen Now (Undergraduate Screening Portal)</a>
+                            <a class="dropdown-item" href="#">Apply Now (Postgraduate)</a>
+                            <a class="dropdown-item" href="#">Undergraduate Courses</a>
+                            <a class="dropdown-item" href="#">Postgraduate Courses</a>
+                            <a class="dropdown-item" href="#">School of Preliminary Studies</a>
+                            <a class="dropdown-item" href="#">Executive Master of Business Administration (EMBA)</a>
+                            <a class="dropdown-item" href="#">Nile Online</a>
+                            <a class="dropdown-item" href="#">Tuition Fees</a>
+                            <a class="dropdown-item" href="#">Download Prospectus</a>
+                            
+                            
+                            <a class="dropdown-item" href="#">Nile Welcome Booklet</a>
+                            <a class="dropdown-item" href="#">Scholarships & Discounts</a>
+                            <a class="dropdown-item" href="#">Academic Calendar</a>
+                            <a class="dropdown-item" href="#">SIWES</a>
+                            <a class="dropdown-item" href="#">Student Information System</a>
+                            <a class="dropdown-item" href="#"></a>
+                        </div>
+                    </div>
+                </li>
+
+        
+                
+
+                
+                <!-- Campus Life MEGA MENU -->
+                <li class="nav-item dropdown custom-dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button">Campus Life</a>
+                    <div class="dropdown-menu shadow">
+                        <div class="mega-menu-content">
+                            <a class="dropdown-item" href="#">Virtual Tour</a>
+                            <a class="dropdown-item" href="#">Student Experience</a>
+                            <a class="dropdown-item" href="#">Student Welfare</a>
+                            <a class="dropdown-item" href="#">Student Accommodation</a>
+                            <a class="dropdown-item" href="#">Student Handbook</a>
+                            <a class="dropdown-item" href="#">Clubs & Activities</a>
+                            <a class="dropdown-item" href="#">Mystique Magazine</a>
+                        </div>
+                    </div>
+                </li>
+                
+                <!-- Pay Fees MEGA MENU -->
+                <li class="nav-item dropdown custom-dropdown">
+                    <!-- Removed 'dropdown-toggle' and 'role="button"' for hover functionality -->
+                    <a class="nav-link" href="#">Pay Fees</a>
+                    <div class="dropdown-menu shadow">
+                        <!-- Added 'one-column' class -->
+                        <div class="mega-menu-content one-column">
+                            <a class="dropdown-item" href="#">Returning Students</a>
+                            <a class="dropdown-item" href="#">New Students</a>
+                            <a class="dropdown-item" href="#">Hostel Payment</a>
+                        </div>
+                    </div>
+                </li>
+                                
+                <!-- Library MEGA MENU -->
+                <li class="nav-item dropdown custom-dropdown">
+                    <!-- Removed 'dropdown-toggle' and 'role="button"' for hover functionality -->
+                    <a class="nav-link" href="#">Library</a>
+                    <div class="dropdown-menu shadow">
+                        <!-- Added 'one-column' class -->
+                        <div class="mega-menu-content one-column">
+                            <a class="dropdown-item" href="#">University Library</a>
+                            <a class="dropdown-item" href="#">WEBPAC – Library Catalogue</a>
+                            <a class="dropdown-item" href="#">Institutional Repository</a>
+                        </div>
+                    </div>
+                </li>
+                
+                <!-- Contact (Standard Link) -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Contact</a>
+                </li>
+                
+                <!-- Blog (Standard Link) -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Blog</a>
+                </li>
+                
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-section text-start">
+        <div class="container">
+            <h1>Undergraduate Courses</h1>
+            <p class="text-start mt-2 ms-0 fs-5.3" style="max-width: 800px; margin-left: 0 !important;">With access to Nile University's extensive collections and resources, our undergraduates have discovered new species, patented products, and co-authored original research.</p>
+        </div>
+    </header>
+
+    <!-- MAIN COURSES CONTAINER -->
+    <main class="container my-5">
+    <h2 class="text-start" style="color: black; font-size: large; font-weight: 500; margin-bottom: 40px; text-align: left !important;">
+    List of undergraduate courses available at Nile University:
+</h2>
+
+    <!-- SEARCH & FILTER BAR -->
+    <div class="row justify-content-start mb-5" style="max-width: 850px;">
+        <div class="col-md-8">
+            <div class="search-container">
+                <div class="input-group">
+                    <input type="text" class="form-control border-start-0 ps-0 py-3" placeholder="   Search for undergraduate course">
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- COURSES GRID -->
+        <div class="row g-4">            
+            <!-- Course 1 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 1.avif" class="course-img" alt="Chemical Engineering">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Eng. Chemical Engineering</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 2.avif" class="course-img" alt="Civil Engineering">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Eng. Civil Engineering</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 3.avif" class="course-img" alt="Computer Engineering">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Eng. Computer Engineering</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 4 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 4.avif" class="course-img" alt="Electrical Engineering">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Eng. Electrical & Electronics</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 5 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 5.avif" class="course-img" alt="Cyber Security">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc.Information and Communication Engineering</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 6 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 6.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Eng. Mechanical Engineering</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 7 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 7.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Eng. Mechatronics Engineering</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 8 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 8.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Eng. Petroleum & Gas Engineering</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 9 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 9.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Accounting</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 10 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 10.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Architecture</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 11 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 11.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Banking and Finance</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 12 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 12.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Biochemistry</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 13 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 13.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Biology</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 14 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 14.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Biotechnology</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 15 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 15.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Broadcasting</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 16 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 16.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration">5 years</span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Building</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">5 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 17 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 17.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Business Administration</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 18 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 18.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Computer Science</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 19 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 19.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Criminology and Security Studies</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course 20 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="course-card">
+                    <div class="course-image-wrapper">
+                        <img src="nile 20.avif" class="course-img" alt="Business Administration">
+                        <span class="course-duration"></span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="course-title text-black">B.Sc. Cyber Security</h4>
+                        <a class="fs-5 fw-bold" style="color: var(--nile-blue); text-decoration: none;">4 years</a>
+                    </div>
+                </div>
+            </div>
+
+            
+
+        </div>
+
+        <!-- LOAD MORE BUTTON -->
+        <div class="text-center mt-5">
+            <button class="btn btn-lg px-5 py-3 text-white fw-bold" style="background-color: green; border-radius: 0; font-size: 0.9rem;">
+                LOAD MORE..
+            </button>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="pt-5 pb-3" style="font-size: 1.15rem; min-height: 490px;"  >
+    <!-- Container-fluid with standard padding stretches everything to fill the screen -->
+    <div class="container-fluid px-4 px-md-5">
+        <div class="row g-4 justify-content-between ">
+            
+            <!-- Col 1: Contact (Stays perfectly on the left edge) -->
+            <div class="col-md-3 ps-md-0">
+                <img src="n 03.avif" alt="nile university" class="img-fluid mb-3" style="max-height: 55px;">
+                <p class="mb-2">Plot 681, Cadastral Zone C-OO, Research & Institution Area, Jabi Airport Bypass, Abuja FCT, Nigeria</p>
+                <p class="mb-4">Phone: 0916 985 3402</p>
+                <div class="social-icons">
+                    <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white me-2"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white me-2"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            
+            <!-- Col 2: Quick Links -->
+            <div class="col-md-3">
+                <h5 class="text-decoration-underline text-underline-offset-2">Quick Links</h5>
+                <ul class="list-unstyled ">
+                    <li class="mb-2"><a href="#">Contact Us</a></li>
+                    <li class="mb-2"><a href="#">FAQs</a></li>
+                    <li class="mb-2"><a href="#">University News</a></li>
+                    <li class="mb-2"><a href="#">Careers At Nile</a></li>
+                    <li class="mb-2"><a href="#">Undergraduate Screening Portal</a></li>
+                    <li class="mb-2"><a href="#">Postgraduate Application Portal</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Programs -->
+            <div class="col-md-3">
+                <h5 class="text-decoration-underline text-underline-offset-2">Study & Admission</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#">School of Preliminary Studies</a></li>
+                    <li class="mb-2"><a href="#">Undergraduate Courses</a></li>
+                    <li class="mb-2"><a href="#">Postgraduate Courses</a></li>
+                    <li class="mb-2"><a href="#">Tuition Fees</a></li>
+                    <li class="mb-2"><a href="#">Nile Consult & Services Ltd.</a></li>
+                    <li class="mb-2"><a href="#">Nile Online</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Academics (Stretches cleanly to the far right) -->
+            <div class="col-md-3 pe-md-0">
+                <h5 class="text-decoration-underline text-underline-offset-2">Other Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#">Student Portal</a></li>
+                    <li class="mb-2"><a href="#">Staff Portal</a></li>
+                    <li class="mb-2"><a href="#">Hostel Payment</a></li>
+                    <li class="mb-2"><a href="#">Nile Blog</a></li>
+                    <li class="mb-2"><a href="#">Virtual Tour</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div>
+            <hr class="mt-5 mb-4 border-secondary mx-md-0 ">
+            <div class="row align-items-center justify-content-between background-color: #112d61;">
+                
+                <!-- Left: The 5 policies sitting on one line, starting from the extreme left -->
+                <div class="col-xl-6 col-lg-7 text-center text-lg-start ps-md-0 mb-3 mb-lg-0 ">
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 gap-xl-4" style="font-size: 0.80rem;">
+                        <a href="#" class="text-decoration-none d-inline-flex flex-column text-start lh-sm">
+                            <span>Terms & Conditions</span>
+                            <span>Audit Compliance</span>
+                        </a>
+                        <a href="#" class="text-decoration-none">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none">Cookie Policy</a>
+                        <a href="#" class="text-decoration-none">Fraud Disclaimer</a>
+                        <a href="#" class="text-decoration-none">Sitemap</a>
+                    </div>
+                </div>
+
+                <!-- Right: The complete copyright text, aligned to the extreme right -->
+                <div class="col-xl-6 col-lg-5 text-center text-lg-end pe-md-0">
+                    <p class="mb-0 small" style="font-size: 0.8rem;">&copy; 2026 Nile University of Nigeria – All Rights Reserved | Member institution of Honoris United Universities.</p>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</footer>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <footer style="text-align: center; padding: 20px; border-top: 1px solid #ddd; margin-top: 40px; font-family: sans-serif;">
+  <p style="margin: 0; color: #555;">
+    Designed By: <strong>Afolabi Precious Olajide</strong> | Reg number: <strong>2022/1/85234CP</strong>
+  </p>
+  <a href="" style="display: inline-block; margin-top: 10px; color: #008489; text-decoration: none; font-weight: bold;"></a>
+</footer>
+</body>
+</html>
